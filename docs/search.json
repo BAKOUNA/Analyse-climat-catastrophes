@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Analyse climat et catastrophes",
+    "section": "",
+    "text": "Ce projet vise à analyser les liens entre les anomalies climatiques et les impacts des catastrophes naturelles en France, à partir de données météorologiques issues des stations SYNOP et d’événements extrêmes répertoriés dans la base EM-DAT.\nL’objectif principal est de mettre en évidence d’éventuelles corrélations entre les écarts de température mensuels et la fréquence ou la gravité des catastrophes (en termes de nombre d’événements, de décès et de dommages)\nNous déclinons cet objectif principal en quelques objectifs spécifiques :\n\nQuantifier les écarts de température mensuels par rapport à la moyenne historique ;\nAnalyser la fréquence et l’intensité des catastrophes naturelles (nombre, décès, dommages) ;\nExplorer les corrélations entre les anomalies climatiques et les impacts humains.\n\nL’ensemble des traitements a été réalisé en langage R, en s’appuyant sur les packages data.table (manipulation de données), ggplot2 (visualisation), lubridate (gestion des dates) et openxlsx (exportation éventuelle). Le développement a été conduit dans l’environnement RStudio, avec une mise en forme et une publication du rapport via Quarto. Le site final est hébergé sur GitHub Pages."
+  },
+  {
+    "objectID": "index.html#introduction",
+    "href": "index.html#introduction",
+    "title": "Analyse climat et catastrophes",
+    "section": "",
+    "text": "Ce projet vise à analyser les liens entre les anomalies climatiques et les impacts des catastrophes naturelles en France, à partir de données météorologiques issues des stations SYNOP et d’événements extrêmes répertoriés dans la base EM-DAT.\nL’objectif principal est de mettre en évidence d’éventuelles corrélations entre les écarts de température mensuels et la fréquence ou la gravité des catastrophes (en termes de nombre d’événements, de décès et de dommages)\nNous déclinons cet objectif principal en quelques objectifs spécifiques :\n\nQuantifier les écarts de température mensuels par rapport à la moyenne historique ;\nAnalyser la fréquence et l’intensité des catastrophes naturelles (nombre, décès, dommages) ;\nExplorer les corrélations entre les anomalies climatiques et les impacts humains.\n\nL’ensemble des traitements a été réalisé en langage R, en s’appuyant sur les packages data.table (manipulation de données), ggplot2 (visualisation), lubridate (gestion des dates) et openxlsx (exportation éventuelle). Le développement a été conduit dans l’environnement RStudio, avec une mise en forme et une publication du rapport via Quarto. Le site final est hébergé sur GitHub Pages."
+  },
+  {
+    "objectID": "index.html#plan-du-rapport",
+    "href": "index.html#plan-du-rapport",
+    "title": "Analyse climat et catastrophes",
+    "section": "Plan du rapport",
+    "text": "Plan du rapport\n\nÀ propos : sources utilisées\nStatistiques descriptives : tableaux et synthèses des données\nAnalyse : graphiques et interprétations\nConclusion : résumé des résultats"
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion",
+    "section": "",
+    "text": "Cette étude met en évidence une relation globalement cohérente entre les anomalies de température et les impacts des catastrophes naturelles en France, tout en soulignant la nécessité d’une interprétation prudente. Les analyses climatiques montrent que, si les températures mensuelles restent relativement stables en niveau, la fréquence des anomalies positives s’est accrue au cours de la période étudiée. Les tendances temporelles de la température moyenne et des écarts à la moyenne historique indiquent un réchauffement progressif, en accord avec le contexte climatique global, et un basculement vers des conditions plus souvent anormalement chaudes. Cette évolution constitue un contexte favorable à l’intensification de certains aléas climatiques, tels que les vagues de chaleur et les épisodes de sécheresse.\nDu côté des catastrophes naturelles, les statistiques descriptives révèlent une faible fréquence moyenne des événements et des décès, mais une distribution fortement asymétrique. Quelques épisodes extrêmes concentrent l’essentiel de l’impact humain, la canicule de 2003 représentant un point de rupture majeur dans la série. Les analyses annuelles suggèrent que certaines années marquées par des anomalies thermiques positives correspondent à une hausse significative de la mortalité liée aux catastrophes.\nLes analyses bivariées confirment ce signal : les mois plus chauds que la moyenne tendent à être associés à un nombre plus élevé de catastrophes et, en moyenne, à davantage de décès. Le regroupement par classes d’écart de température renforce cette observation, les anomalies les plus élevées correspondant à des niveaux moyens supérieurs d’événements et de mortalité. La cohérence entre analyses descriptives, agrégations annuelles et visualisations graphiques plaide ainsi pour l’existence d’un lien entre réchauffement climatique et vulnérabilité accrue aux catastrophes.\nToutefois, ces résultats relèvent d’une logique de corrélation et non de causalité démontrée. Les limites méthodologiques, données manquantes, absence de dommages économiques exploitables, agrégation nationale, non-prise en compte de facteurs socio-économiques et institutionnels, imposent une interprétation prudente."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "À propos",
+    "section": "",
+    "text": "Deux sources principales ont été mobilisées :\n\nDonnées météorologiques : issues des stations SYNOP françaises, fournies sous forme de fichier synop.csv.gz. Ces données incluent les températures horaires, agrégées ensuite par mois.\nDonnées de catastrophes naturelles : extraites de la base EM-DAT, filtrées sur les événements survenus en France. Le fichier catastrophes.csv contient des informations sur les dates, types d’événements, nombre de décès et montants estimés des dommages.\n\nLes données couvrent plusieurs années et ont été agrégées par mois, puis par année, pour permettre une analyse temporelle cohérente."
+  },
+  {
+    "objectID": "about.html#données-utilisées",
+    "href": "about.html#données-utilisées",
+    "title": "À propos",
+    "section": "",
+    "text": "Deux sources principales ont été mobilisées :\n\nDonnées météorologiques : issues des stations SYNOP françaises, fournies sous forme de fichier synop.csv.gz. Ces données incluent les températures horaires, agrégées ensuite par mois.\nDonnées de catastrophes naturelles : extraites de la base EM-DAT, filtrées sur les événements survenus en France. Le fichier catastrophes.csv contient des informations sur les dates, types d’événements, nombre de décès et montants estimés des dommages.\n\nLes données couvrent plusieurs années et ont été agrégées par mois, puis par année, pour permettre une analyse temporelle cohérente."
+  },
+  {
+    "objectID": "about.html#lintelligence-artificielle",
+    "href": "about.html#lintelligence-artificielle",
+    "title": "À propos",
+    "section": "L’intelligence artificielle",
+    "text": "L’intelligence artificielle\nCopilot a été mobilisée pour accompagner la rédaction du code R, clarifier certaines fonctions complexes, structurer les pages du site Quarto et guider leur mise en ligne sur le GitHub pages. Tous les calculs, agrégations et visualisations ont été réalisés exclusivement avec R, assurant la transparence, la reproductibilité et l’intégrité scientifique des résultats."
+  },
+  {
+    "objectID": "about.html#projet-réalisé-par",
+    "href": "about.html#projet-réalisé-par",
+    "title": "À propos",
+    "section": "Projet réalisé par",
+    "text": "Projet réalisé par\nBAKOUNA Jaldi Lebrun | M2 I3E\nFaute de volontaires pour participer à la réalisation du projet, j’ai été contraint de le mener seul, en assurant l’ensemble des étapes de traitement, d’analyse et de mise en forme."
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "Analyse graphique",
+    "section": "",
+    "text": "# Chargement des packages\nlibrary(data.table)\n\nWarning: le package 'data.table' a été compilé avec la version R 4.5.2\n\nlibrary(lubridate)\n\nWarning: le package 'lubridate' a été compilé avec la version R 4.5.2\n\n\n\nAttachement du package : 'lubridate'\n\n\nLes objets suivants sont masqués depuis 'package:data.table':\n\n    hour, isoweek, isoyear, mday, minute, month, quarter, second, wday,\n    week, yday, year\n\n\nLes objets suivants sont masqués depuis 'package:base':\n\n    date, intersect, setdiff, union\n\nlibrary(ggplot2)\n\nWarning: le package 'ggplot2' a été compilé avec la version R 4.5.2\n\n# Chargement des données\nmeteo &lt;- fread(\"synop.csv.gz\")\nemdat &lt;- fread(\"catastrophes.csv\")\n\n# Préparation des données météo\nmeteo[, temp_C := t / 10]\nmeteo[, datetime := ymd_h(sprintf(\"%04d-%02d-%02d %02d\", year, month, day, hour))]\nmeteo_monthly &lt;- meteo[, .(temp_C_month_avg = mean(temp_C, na.rm = TRUE)), by = .(year, month)]\nmonthly_long_term_mean &lt;- meteo_monthly[, .(temp_C_long_term_avg = mean(temp_C_month_avg, na.rm = TRUE)), by = .(month)]\nmeteo_monthly &lt;- merge(meteo_monthly, monthly_long_term_mean, by = \"month\", all.x = TRUE)\nmeteo_monthly[, temp_C_gap := temp_C_month_avg - temp_C_long_term_avg]\n\n# Préparation des données catastrophes\nemdat_fr &lt;- emdat[country == \"France\"]\nemdat_fr[, start_date := make_date(start_year, start_month, start_day)]\nemdat_fr[, year := year(start_date)]\nemdat_fr[, month := month(start_date)]\nemdat_monthly &lt;- emdat_fr[, .(\n  disasters = .N,\n  deaths = sum(total_deaths, na.rm = TRUE),\n  damages = sum(aid_contribution_thousand_usd, na.rm = TRUE)\n), by = .(year, month)]\n\n# Fusion des deux sources\nfinal_data &lt;- merge(meteo_monthly, emdat_monthly, by = c(\"year\", \"month\"), all.x = TRUE)\nfinal_data[, date_month := as.Date(paste(year, month, \"01\", sep = \"-\"))]\nfinal_data[, temp_C_gap := temp_C_month_avg - mean(temp_C_month_avg, na.rm = TRUE)]\n\n# Agrégation annuelle\nannual_disasters &lt;- final_data[, .(\n  disasters_total = sum(disasters, na.rm = TRUE),\n  deaths_total = sum(deaths, na.rm = TRUE),\n  damages_total = sum(damages, na.rm = TRUE)\n), by = year]\n\n# Classes d’écart de température\nfinal_data[, temp_gap_bin := cut(\n  temp_C_gap,\n  breaks = c(-Inf, -1, 0, 1, 2, Inf),\n  labels = c(\"&lt; -1°C\", \"-1 à 0°C\", \"0 à 1°C\", \"1 à 2°C\", \"&gt; 2°C\")\n)]\n\n# Moyennes par classe\ngap_summary &lt;- final_data[, .(\n  disasters_avg = mean(disasters, na.rm = TRUE),\n  deaths_avg = mean(deaths, na.rm = TRUE)\n), by = temp_gap_bin]"
+  },
+  {
+    "objectID": "analysis.html#température-moyenne-mensuelle",
+    "href": "analysis.html#température-moyenne-mensuelle",
+    "title": "Analyse graphique",
+    "section": "Température moyenne mensuelle",
+    "text": "Température moyenne mensuelle\nLa ligne bleue représente la température moyenne mensuelle et la ligne rouge la tendance générale sur le long terme. Ce graphique montre l’évolution de la température moyenne mensuelle en France entre 1996 et 2022. Malgré les fluctuations saisonnières, on observe une augmentation progressive de la courbe de tendance, ce qui reflète un réchauffement climatique à l’échelle nationale.\n\nggplot(final_data, aes(x = date_month, y = temp_C_month_avg)) +\n  geom_line(color = \"steelblue\") +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"darkred\") +\n  labs(\n    title = \"Température moyenne mensuelle en France\",\n    x = \"Date\",\n    y = \"Température (°C)\"\n  ) +\n  theme_minimal()\n\n`geom_smooth()` using formula = 'y ~ x'"
+  },
+  {
+    "objectID": "analysis.html#anomalies-de-température",
+    "href": "analysis.html#anomalies-de-température",
+    "title": "Analyse graphique",
+    "section": "Anomalies de température",
+    "text": "Anomalies de température\nLa ligne bleue représente l’écart mensuel à la moyenne historique de température et la ligne grise en pointillés la référence à zéro (la moyenne historique). Les valeurs positives indiquent des mois plus chauds que la normale, tandis que les valeurs négatives traduisent des mois plus frais. Nous remarquons une fréquence accrue d’anomalies positives ces dernières années. Cette tendance suggère un dérèglement climatique progressif, avec des implications potentielles sur la fréquence et l’intensité des catastrophes naturelles.\n\nggplot(final_data, aes(x = date_month, y = temp_C_gap)) +\n  geom_hline(yintercept = 0, linetype = \"dashed\", color = \"grey50\") +\n  geom_line(color = \"firebrick\") +\n  labs(\n    title = \"Écart à la moyenne historique (par mois)\",\n    x = \"Date\",\n    y = \"Écart de température (°C)\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "analysis.html#nombre-de-catastrophes-naturelles-par-mois",
+    "href": "analysis.html#nombre-de-catastrophes-naturelles-par-mois",
+    "title": "Analyse graphique",
+    "section": "Nombre de catastrophes naturelles par mois",
+    "text": "Nombre de catastrophes naturelles par mois\nLes barres orange représentent le nombre de catastrophes par mois. La période couverte s’étend approximativement de 1996 à 2022. Le nombre de catastrophes varie entre 0 et 3 par mois. La première observation est que la plupart des mois comptent 0 ou 1 catastrophe, avec quelques pics à 2 ou 3 catastrophes. Le nombre de catastrophes naturelles mensuelles en France reste généralement faible, avec une majorité de mois sans événement. Toutefois, certains mois concentrent plusieurs catastrophes, ce qui peut correspondre à des périodes de vulnérabilité climatique ou à des événements exceptionnels.\n\nggplot(final_data[!is.na(disasters)], aes(x = date_month, y = disasters)) +\n  geom_col(fill = \"darkorange\") +\n  labs(\n    title = \"Nombre de catastrophes naturelles par mois en France\",\n    x = \"Date\",\n    y = \"Nombre de catastrophes\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "analysis.html#nombre-total-de-catastrophes-par-an",
+    "href": "analysis.html#nombre-total-de-catastrophes-par-an",
+    "title": "Analyse graphique",
+    "section": "Nombre total de catastrophes par an",
+    "text": "Nombre total de catastrophes par an\nLes barres rouges représentent le nombre total de catastrophes naturelles par an en France. La période couverte s’étend de 1996 à 2022. Le nombre de catastrophes varie entre 0 et 10 par an. Nous constatons que le nombre de catastrophes naturelles annuelles en France varie fortement selon les années. Certaines années concentrent plusieurs événements, ce qui peut correspondre à des conditions climatiques extrêmes ou à des effets cumulatifs. Cette augmentation progressive du nombre d’événements extrêmes peut avoir un lien avec les changements climatiques.\n\nggplot(annual_disasters, aes(x = year, y = disasters_total)) +\n  geom_col(fill = \"darkred\") +\n  labs(\n    title = \"Nombre total de catastrophes naturelles par an (France)\",\n    x = \"Année\",\n    y = \"Nombre de catastrophes\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "analysis.html#décès-liés-aux-catastrophes-par-an",
+    "href": "analysis.html#décès-liés-aux-catastrophes-par-an",
+    "title": "Analyse graphique",
+    "section": "Décès liés aux catastrophes par an",
+    "text": "Décès liés aux catastrophes par an\nCe graphique montre le nombre total de décès causés par des catastrophes naturelles chaque année. L’année 2003 se distingue nettement en raison de la canicule exceptionnelle qui a provoqué des milliers de morts en France. En dehors de cet événement extrême, les décès liés aux catastrophes restent relativement faibles et irréguliers, ce qui souligne la gravité ponctuelle de certains événements climatiques.\n\nggplot(annual_disasters, aes(x = year, y = deaths_total)) +\n  geom_col(fill = \"grey30\") +\n  labs(\n    title = \"Nombre total de décès liés aux catastrophes par an (France)\",\n    x = \"Année\",\n    y = \"Nombre de décès\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "analysis.html#écart-de-température-vs-nombre-de-catastrophes",
+    "href": "analysis.html#écart-de-température-vs-nombre-de-catastrophes",
+    "title": "Analyse graphique",
+    "section": "Écart de température vs nombre de catastrophes",
+    "text": "Écart de température vs nombre de catastrophes\nLes points violets représentent chaque mois, avec son écart de température et le nombre de catastrophes correspondantes. La ligne noire correspond à la régression linéaire, illustrant la tendance globale. On observe une légère pente ascendante, indiquant que les mois plus chauds que la moyenne tendent à connaître un nombre plus élevé de catastrophes. Cependant, la dispersion des points qui reste toutefois importante indique que la température n’explique pas à elle seule la survenue des événements.\n\nggplot(final_data, aes(x = temp_C_gap, y = disasters)) +\n  geom_point(alpha = 0.5, color = \"purple\") +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"black\") +\n  labs(\n    title = \"Écart de température vs nombre de catastrophes mensuelles\",\n    x = \"Écart à la moyenne historique (°C)\",\n    y = \"Nombre de catastrophes\"\n  ) +\n  theme_minimal()\n\n`geom_smooth()` using formula = 'y ~ x'\n\n\nWarning: Removed 231 rows containing non-finite outside the scale range\n(`stat_smooth()`).\n\n\nWarning: Removed 231 rows containing missing values or values outside the scale range\n(`geom_point()`)."
+  },
+  {
+    "objectID": "analysis.html#corrélation-climat-catastrophes",
+    "href": "analysis.html#corrélation-climat-catastrophes",
+    "title": "Analyse graphique",
+    "section": "Corrélation climat ↔︎ catastrophes",
+    "text": "Corrélation climat ↔︎ catastrophes\nCe graphique affine l’analyse précédente en excluant les valeurs manquantes. Il confirme la corrélation entre anomalies de température et catastrophes, avec une pente significative du modèle linéaire.\n\nggplot(final_data[!is.na(temp_C_gap) & !is.na(disasters)], aes(x = temp_C_gap, y = disasters)) +\n  geom_point(alpha = 0.5, color = \"purple\") +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"black\") +\n  labs(\n    title = \"Corrélation climat ↔ catastrophes\",\n    x = \"Écart à la moyenne historique (°C)\",\n    y = \"Nombre de catastrophes\"\n  ) +\n  theme_minimal()\n\n`geom_smooth()` using formula = 'y ~ x'"
+  },
+  {
+    "objectID": "analysis.html#nombre-moyen-de-catastrophes-selon-lécart-de-température",
+    "href": "analysis.html#nombre-moyen-de-catastrophes-selon-lécart-de-température",
+    "title": "Analyse graphique",
+    "section": "Nombre moyen de catastrophes selon l’écart de température",
+    "text": "Nombre moyen de catastrophes selon l’écart de température\nCe graphique regroupe les mois par classes d’écart de température. Il montre que les mois les plus chauds, c’est-à-dire ceux présentant un écart supérieur à 2 °C au-dessus de la moyenne, sont associés à un nombre moyen de catastrophes plus élevé. De manière générale, les mois plus chauds que la moyenne historique tendent à afficher une fréquence moyenne de catastrophes légèrement supérieure. Cette relation, bien que modérée, renforce l’hypothèse d’un lien entre les anomalies de température et la fréquence des événements extrêmes, tout en suggérant l’intervention d’autres facteurs climatiques et environnementaux.\n\nggplot(gap_summary, aes(x = temp_gap_bin, y = disasters_avg)) +\n  geom_col(fill = \"steelblue\") +\n  labs(\n    title = \"Nombre moyen de catastrophes selon l’écart de température\",\n    x = \"Écart de température (classes)\",\n    y = \"Nombre moyen de catastrophes par mois\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "analysis.html#nombre-moyen-de-décès-selon-lécart-de-température",
+    "href": "analysis.html#nombre-moyen-de-décès-selon-lécart-de-température",
+    "title": "Analyse graphique",
+    "section": "Nombre moyen de décès selon l’écart de température",
+    "text": "Nombre moyen de décès selon l’écart de température\nCe graphique reprend la même logique mais en analysant les décès. On observe que les mois très chauds sont également liés à une mortalité plus importante, ce qui souligne les risques sanitaires liés au réchauffement. Cela peut aussi refléter des effets sanitaires liés aux canicules modérées.\n\nggplot(gap_summary, aes(x = temp_gap_bin, y = deaths_avg)) +\n  geom_col(fill = \"firebrick\") +\n  labs(\n    title = \"Nombre moyen de décès selon l’écart de température\",\n    x = \"Écart de température (classes)\",\n    y = \"Nombre moyen de décès par mois\"\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "descriptives.html",
+    "href": "descriptives.html",
+    "title": "Statistiques descriptives",
+    "section": "",
+    "text": "library(data.table)\n\nWarning: le package 'data.table' a été compilé avec la version R 4.5.2\n\nlibrary(lubridate)\n\nWarning: le package 'lubridate' a été compilé avec la version R 4.5.2\n\n\n\nAttachement du package : 'lubridate'\n\n\nLes objets suivants sont masqués depuis 'package:data.table':\n\n    hour, isoweek, isoyear, mday, minute, month, quarter, second, wday,\n    week, yday, year\n\n\nLes objets suivants sont masqués depuis 'package:base':\n\n    date, intersect, setdiff, union\n\nlibrary(DT)\n\nWarning: le package 'DT' a été compilé avec la version R 4.5.2\n\nlibrary(knitr)\n\nWarning: le package 'knitr' a été compilé avec la version R 4.5.2\n\n# Chargement\nmeteo &lt;- fread(\"synop.csv.gz\")\nemdat &lt;- fread(\"catastrophes.csv\")\n\n# Température en °C\nmeteo[, temp_C := t / 10]\n\n# Date/heure\nmeteo[, datetime := ymd_h(sprintf(\"%04d-%02d-%02d %02d\", year, month, day, hour))]\n\n# Moyenne mensuelle\nmeteo_monthly &lt;- meteo[, .(temp_C_month_avg = mean(temp_C, na.rm = TRUE)), by = .(year, month)]\n\n# Moyenne historique\nmonthly_long_term_mean &lt;- meteo_monthly[, .(temp_C_long_term_avg = mean(temp_C_month_avg, na.rm = TRUE)), by = .(month)]\nmeteo_monthly &lt;- merge(meteo_monthly, monthly_long_term_mean, by = \"month\", all.x = TRUE)\nmeteo_monthly[, temp_C_gap := temp_C_month_avg - temp_C_long_term_avg]\n\n# Catastrophes France\nemdat_fr &lt;- emdat[country == \"France\"]\nemdat_fr[, start_date := make_date(start_year, start_month, start_day)]\nemdat_fr[, year := year(start_date)]\nemdat_fr[, month := month(start_date)]\n\n# Agrégation mensuelle\nemdat_monthly &lt;- emdat_fr[, .(\n  disasters = .N,\n  deaths = sum(total_deaths, na.rm = TRUE),\n  damages = sum(aid_contribution_thousand_usd, na.rm = TRUE)\n), by = .(year, month)]\n\n# Fusion\nfinal_data &lt;- merge(meteo_monthly, emdat_monthly, by = c(\"year\", \"month\"), all.x = TRUE)\nfinal_data[, date_month := as.Date(paste(year, month, \"01\", sep = \"-\"))]\nfinal_data[, temp_C_gap := temp_C_month_avg - mean(temp_C_month_avg, na.rm = TRUE)]\n\n# Agrégation annuelle\nannual_summary &lt;- final_data[, .(\n  temp_mean = mean(temp_C_month_avg, na.rm = TRUE),\n  temp_gap_mean = mean(temp_C_gap, na.rm = TRUE),\n  disasters_total = sum(disasters, na.rm = TRUE),\n  deaths_total = sum(deaths, na.rm = TRUE),\n  damages_total = sum(damages, na.rm = TRUE)\n), by = year]"
+  },
+  {
+    "objectID": "descriptives.html#préparation-des-données",
+    "href": "descriptives.html#préparation-des-données",
+    "title": "Statistiques descriptives",
+    "section": "",
+    "text": "library(data.table)\n\nWarning: le package 'data.table' a été compilé avec la version R 4.5.2\n\nlibrary(lubridate)\n\nWarning: le package 'lubridate' a été compilé avec la version R 4.5.2\n\n\n\nAttachement du package : 'lubridate'\n\n\nLes objets suivants sont masqués depuis 'package:data.table':\n\n    hour, isoweek, isoyear, mday, minute, month, quarter, second, wday,\n    week, yday, year\n\n\nLes objets suivants sont masqués depuis 'package:base':\n\n    date, intersect, setdiff, union\n\nlibrary(DT)\n\nWarning: le package 'DT' a été compilé avec la version R 4.5.2\n\nlibrary(knitr)\n\nWarning: le package 'knitr' a été compilé avec la version R 4.5.2\n\n# Chargement\nmeteo &lt;- fread(\"synop.csv.gz\")\nemdat &lt;- fread(\"catastrophes.csv\")\n\n# Température en °C\nmeteo[, temp_C := t / 10]\n\n# Date/heure\nmeteo[, datetime := ymd_h(sprintf(\"%04d-%02d-%02d %02d\", year, month, day, hour))]\n\n# Moyenne mensuelle\nmeteo_monthly &lt;- meteo[, .(temp_C_month_avg = mean(temp_C, na.rm = TRUE)), by = .(year, month)]\n\n# Moyenne historique\nmonthly_long_term_mean &lt;- meteo_monthly[, .(temp_C_long_term_avg = mean(temp_C_month_avg, na.rm = TRUE)), by = .(month)]\nmeteo_monthly &lt;- merge(meteo_monthly, monthly_long_term_mean, by = \"month\", all.x = TRUE)\nmeteo_monthly[, temp_C_gap := temp_C_month_avg - temp_C_long_term_avg]\n\n# Catastrophes France\nemdat_fr &lt;- emdat[country == \"France\"]\nemdat_fr[, start_date := make_date(start_year, start_month, start_day)]\nemdat_fr[, year := year(start_date)]\nemdat_fr[, month := month(start_date)]\n\n# Agrégation mensuelle\nemdat_monthly &lt;- emdat_fr[, .(\n  disasters = .N,\n  deaths = sum(total_deaths, na.rm = TRUE),\n  damages = sum(aid_contribution_thousand_usd, na.rm = TRUE)\n), by = .(year, month)]\n\n# Fusion\nfinal_data &lt;- merge(meteo_monthly, emdat_monthly, by = c(\"year\", \"month\"), all.x = TRUE)\nfinal_data[, date_month := as.Date(paste(year, month, \"01\", sep = \"-\"))]\nfinal_data[, temp_C_gap := temp_C_month_avg - mean(temp_C_month_avg, na.rm = TRUE)]\n\n# Agrégation annuelle\nannual_summary &lt;- final_data[, .(\n  temp_mean = mean(temp_C_month_avg, na.rm = TRUE),\n  temp_gap_mean = mean(temp_C_gap, na.rm = TRUE),\n  disasters_total = sum(disasters, na.rm = TRUE),\n  deaths_total = sum(deaths, na.rm = TRUE),\n  damages_total = sum(damages, na.rm = TRUE)\n), by = year]"
+  },
+  {
+    "objectID": "descriptives.html#statistiques-descriptives-globales",
+    "href": "descriptives.html#statistiques-descriptives-globales",
+    "title": "Statistiques descriptives",
+    "section": "Statistiques descriptives globales",
+    "text": "Statistiques descriptives globales\nCe tableau présente les statistiques descriptives de cinq variables clés : température moyenne mensuelle (temp_C_month_avg), écart à la moyenne historique (temp_C_gap), nombre de catastrophes (disasters), décès (deaths) et dommages (damages). La température moyenne mensuelle est très stable, centrée autour de 29 °C, avec une faible dispersion. L’écart de température est globalement centré autour de zéro, mais présente des valeurs extrêmes correspondant à des mois significativement plus chauds ou plus froids que la moyenne historique.\nLe nombre de catastrophes (disasters) est généralement faible : la médiane est de 1, tandis que la moyenne légèrement plus élevée (1,24) reflète la présence de quelques mois avec plusieurs événements. Les nombreuses valeurs manquantes indiquent que de nombreux mois n’ont enregistré aucune catastrophe. Les décès (deaths) présentent une distribution fortement asymétrique : la médiane est basse, mais la moyenne est élevée en raison de rares événements extrêmement meurtriers, comme la canicule de 2003. Les dommages (damages) sont systématiquement nuls, ce qui suggère une absence de données exploitables ou une variable non renseignée dans la base EM-DAT.\n\nsummary(final_data[, .(temp_C_month_avg, temp_C_gap, disasters, deaths, damages)])\n\n temp_C_month_avg   temp_C_gap           disasters         deaths        \n Min.   :28.35    Min.   :-6.456e-01   Min.   :1.000   Min.   :    0.00  \n 1st Qu.:28.72    1st Qu.:-2.789e-01   1st Qu.:1.000   1st Qu.:    0.00  \n Median :29.00    Median :-2.150e-06   Median :1.000   Median :    2.00  \n Mean   :29.00    Mean   : 0.000e+00   Mean   :1.239   Mean   :  304.78  \n 3rd Qu.:29.29    3rd Qu.: 2.958e-01   3rd Qu.:1.000   3rd Qu.:    9.25  \n Max.   :29.71    Max.   : 7.144e-01   Max.   :3.000   Max.   :19490.00  \n                                       NA's   :231     NA's   :231       \n    damages   \n Min.   :0    \n 1st Qu.:0    \n Median :0    \n Mean   :0    \n 3rd Qu.:0    \n Max.   :0    \n NA's   :231"
+  },
+  {
+    "objectID": "descriptives.html#données-mensuelles-agrégées",
+    "href": "descriptives.html#données-mensuelles-agrégées",
+    "title": "Statistiques descriptives",
+    "section": "Données mensuelles agrégées",
+    "text": "Données mensuelles agrégées\nCe tableau permet d’explorer les données mois par mois, avec des colonnes pour l’année, le mois, la température, l’écart, les catastrophes, les décès et les dommages. On observe des variations saisonnières dans les températures, avec des écarts positifs en été et négatifs en hiver. Les catastrophes sont concentrées sur certains mois, notamment janvier et octobre. Les valeurs manquantes pour les décès et les dommages sont fréquentes, ce qui limite certaines analyses.\nCe tableau est utile pour repérer les mois à risque et les corrélations saisonnières. Il met en évidence la nécessité de traiter les données manquantes avec prudence.\n\ndatatable(\n  final_data[, .(year, month, temp_C_month_avg, temp_C_gap, disasters, deaths, damages)],\n  options = list(pageLength = 12),\n  caption = \"Données mensuelles agrégées\"\n)"
+  },
+  {
+    "objectID": "descriptives.html#données-annuelles-synthèse-par-année",
+    "href": "descriptives.html#données-annuelles-synthèse-par-année",
+    "title": "Statistiques descriptives",
+    "section": "Données annuelles : synthèse par année",
+    "text": "Données annuelles : synthèse par année\nCe tableau agrège les données par année, avec des moyennes de température et des totaux pour les catastrophes, décès et dommages. 2003 ressort comme une année exceptionnelle avec 19 512 décès, confirmant l’impact de la canicule. Les années comme 1999 et 2006 montrent aussi des pics de mortalité. Les températures annuelles varient peu, mais les écarts moyens (positifs ou négatifs) semblent corrélés à la gravité des événements.\nCe tableau confirme le lien entre anomalies climatiques et impacts humains. Il permet d’identifier les années critiques et d’orienter les politiques de prévention.\n\nkable(\n  annual_summary,\n  digits = 2,\n  caption = \"Synthèse annuelle : température, catastrophes, décès et dommages\"\n)\n\n\nSynthèse annuelle : température, catastrophes, décès et dommages\n\n\n\n\n\n\n\n\n\n\nyear\ntemp_mean\ntemp_gap_mean\ndisasters_total\ndeaths_total\ndamages_total\n\n\n\n\n1996\n28.91\n-0.09\n3\n5\n0\n\n\n1997\n29.02\n0.02\n2\n23\n0\n\n\n1998\n28.98\n-0.02\n2\n15\n0\n\n\n1999\n28.97\n-0.03\n7\n146\n0\n\n\n2000\n28.96\n-0.04\n5\n8\n0\n\n\n2001\n28.95\n-0.04\n7\n17\n0\n\n\n2002\n28.93\n-0.06\n4\n28\n0\n\n\n2003\n29.02\n0.02\n7\n19512\n0\n\n\n2004\n28.98\n-0.02\n1\n11\n0\n\n\n2005\n28.96\n-0.04\n5\n13\n0\n\n\n2006\n28.99\n-0.01\n2\n1389\n0\n\n\n2007\n29.00\n0.01\n3\n5\n0\n\n\n2008\n28.97\n-0.03\n3\n5\n0\n\n\n2009\n29.01\n0.01\n4\n18\n0\n\n\n2010\n28.95\n-0.05\n4\n81\n0\n\n\n2011\n29.02\n0.03\n2\n6\n0\n\n\n2012\n28.96\n-0.04\n0\n0\n0\n\n\n2013\n28.97\n-0.03\n3\n4\n0\n\n\n2014\n29.01\n0.02\n7\n22\n0\n\n\n2015\n28.94\n-0.06\n3\n3298\n0\n\n\n2016\n29.03\n0.03\n1\n5\n0\n\n\n2017\n29.06\n0.06\n3\n3\n0\n\n\n2018\n29.07\n0.07\n6\n23\n0\n\n\n2019\n29.07\n0.07\n10\n1451\n0\n\n\n2020\n29.08\n0.08\n7\n1944\n0\n\n\n2021\n29.01\n0.01\n9\n2\n0\n\n\n2022\n29.14\n0.14\n4\n6\n0"
+  },
+  {
+    "objectID": "descriptives.html#données-brutes-extrait",
+    "href": "descriptives.html#données-brutes-extrait",
+    "title": "Statistiques descriptives",
+    "section": "Données brutes (extrait)",
+    "text": "Données brutes (extrait)\nUn aperçu des 10 premières lignes de la base fusionnée.\n\nkable(\n  final_data[1:10, .(year, month, temp_C_month_avg, temp_C_gap, disasters, deaths)],\n  caption = \"Extrait des données mensuelles\"\n)\n\n\nExtrait des données mensuelles\n\n\nyear\nmonth\ntemp_C_month_avg\ntemp_C_gap\ndisasters\ndeaths\n\n\n\n\n1996\n1\n28.64880\n-0.3502068\n2\n4\n\n\n1996\n2\n28.43778\n-0.5612316\nNA\nNA\n\n\n1996\n3\n28.58237\n-0.4166353\nNA\nNA\n\n\n1996\n4\n28.86240\n-0.1366077\nNA\nNA\n\n\n1996\n5\n29.00322\n0.0042103\nNA\nNA\n\n\n1996\n6\n29.32349\n0.3244840\nNA\nNA\n\n\n1996\n7\n29.37004\n0.3710292\nNA\nNA\n\n\n1996\n8\n29.32718\n0.3281717\nNA\nNA\n\n\n1996\n9\n29.11535\n0.1163413\nNA\nNA\n\n\n1996\n10\n29.01885\n0.0198443\n1\n1"
+  }
+]

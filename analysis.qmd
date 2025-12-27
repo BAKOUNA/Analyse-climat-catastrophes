@@ -1,0 +1,218 @@
+---
+title: "Analyse graphique"
+format: html
+---
+
+```{r}
+# Chargement des packages
+library(data.table)
+library(lubridate)
+library(ggplot2)
+
+# Chargement des données
+meteo <- fread("synop.csv.gz")
+emdat <- fread("catastrophes.csv")
+
+# Préparation des données météo
+meteo[, temp_C := t / 10]
+meteo[, datetime := ymd_h(sprintf("%04d-%02d-%02d %02d", year, month, day, hour))]
+meteo_monthly <- meteo[, .(temp_C_month_avg = mean(temp_C, na.rm = TRUE)), by = .(year, month)]
+monthly_long_term_mean <- meteo_monthly[, .(temp_C_long_term_avg = mean(temp_C_month_avg, na.rm = TRUE)), by = .(month)]
+meteo_monthly <- merge(meteo_monthly, monthly_long_term_mean, by = "month", all.x = TRUE)
+meteo_monthly[, temp_C_gap := temp_C_month_avg - temp_C_long_term_avg]
+
+# Préparation des données catastrophes
+emdat_fr <- emdat[country == "France"]
+emdat_fr[, start_date := make_date(start_year, start_month, start_day)]
+emdat_fr[, year := year(start_date)]
+emdat_fr[, month := month(start_date)]
+emdat_monthly <- emdat_fr[, .(
+  disasters = .N,
+  deaths = sum(total_deaths, na.rm = TRUE),
+  damages = sum(aid_contribution_thousand_usd, na.rm = TRUE)
+), by = .(year, month)]
+
+# Fusion des deux sources
+final_data <- merge(meteo_monthly, emdat_monthly, by = c("year", "month"), all.x = TRUE)
+final_data[, date_month := as.Date(paste(year, month, "01", sep = "-"))]
+final_data[, temp_C_gap := temp_C_month_avg - mean(temp_C_month_avg, na.rm = TRUE)]
+
+# Agrégation annuelle
+annual_disasters <- final_data[, .(
+  disasters_total = sum(disasters, na.rm = TRUE),
+  deaths_total = sum(deaths, na.rm = TRUE),
+  damages_total = sum(damages, na.rm = TRUE)
+), by = year]
+
+# Classes d’écart de température
+final_data[, temp_gap_bin := cut(
+  temp_C_gap,
+  breaks = c(-Inf, -1, 0, 1, 2, Inf),
+  labels = c("< -1°C", "-1 à 0°C", "0 à 1°C", "1 à 2°C", "> 2°C")
+)]
+
+# Moyennes par classe
+gap_summary <- final_data[, .(
+  disasters_avg = mean(disasters, na.rm = TRUE),
+  deaths_avg = mean(deaths, na.rm = TRUE)
+), by = temp_gap_bin]
+```
+
+------------------------------------------------------------------------
+
+## Température moyenne mensuelle
+
+La ligne bleue représente la température moyenne mensuelle et la ligne rouge la tendance générale sur le long terme. Ce graphique montre l’évolution de la température moyenne mensuelle en France entre 1996 et 2022. Malgré les fluctuations saisonnières, on observe une augmentation progressive de la courbe de tendance, ce qui reflète un réchauffement climatique à l’échelle nationale.
+
+```{r}
+ggplot(final_data, aes(x = date_month, y = temp_C_month_avg)) +
+  geom_line(color = "steelblue") +
+  geom_smooth(method = "loess", se = FALSE, color = "darkred") +
+  labs(
+    title = "Température moyenne mensuelle en France",
+    x = "Date",
+    y = "Température (°C)"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Anomalies de température
+
+La ligne bleue représente l’écart mensuel à la moyenne historique de température et la ligne grise en pointillés la référence à zéro (la moyenne historique). Les valeurs positives indiquent des mois plus chauds que la normale, tandis que les valeurs négatives traduisent des mois plus frais. Nous remarquons une fréquence accrue d’anomalies positives ces dernières années. Cette tendance suggère un dérèglement climatique progressif, avec des implications potentielles sur la fréquence et l’intensité des catastrophes naturelles.
+
+```{r}
+ggplot(final_data, aes(x = date_month, y = temp_C_gap)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "grey50") +
+  geom_line(color = "firebrick") +
+  labs(
+    title = "Écart à la moyenne historique (par mois)",
+    x = "Date",
+    y = "Écart de température (°C)"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Nombre de catastrophes naturelles par mois
+
+Les barres orange représentent le nombre de catastrophes par mois. La période couverte s’étend approximativement de 1996 à 2022. Le nombre de catastrophes varie entre 0 et 3 par mois. La première observation est que la plupart des mois comptent 0 ou 1 catastrophe, avec quelques pics à 2 ou 3 catastrophes. Le nombre de catastrophes naturelles mensuelles en France reste généralement faible, avec une majorité de mois sans événement. Toutefois, certains mois concentrent plusieurs catastrophes, ce qui peut correspondre à des périodes de vulnérabilité climatique ou à des événements exceptionnels.
+
+```{r}
+ggplot(final_data[!is.na(disasters)], aes(x = date_month, y = disasters)) +
+  geom_col(fill = "darkorange") +
+  labs(
+    title = "Nombre de catastrophes naturelles par mois en France",
+    x = "Date",
+    y = "Nombre de catastrophes"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Nombre total de catastrophes par an
+
+Les barres rouges représentent le nombre total de catastrophes naturelles par an en France. La période couverte s’étend de 1996 à 2022. Le nombre de catastrophes varie entre 0 et 10 par an. Nous constatons que le nombre de catastrophes naturelles annuelles en France varie fortement selon les années. Certaines années concentrent plusieurs événements, ce qui peut correspondre à des conditions climatiques extrêmes ou à des effets cumulatifs. Cette augmentation progressive du nombre d’événements extrêmes peut avoir un lien avec les changements climatiques.
+
+```{r}
+ggplot(annual_disasters, aes(x = year, y = disasters_total)) +
+  geom_col(fill = "darkred") +
+  labs(
+    title = "Nombre total de catastrophes naturelles par an (France)",
+    x = "Année",
+    y = "Nombre de catastrophes"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Décès liés aux catastrophes par an
+
+Ce graphique montre le nombre total de décès causés par des catastrophes naturelles chaque année. L’année 2003 se distingue nettement en raison de la canicule exceptionnelle qui a provoqué des milliers de morts en France. En dehors de cet événement extrême, les décès liés aux catastrophes restent relativement faibles et irréguliers, ce qui souligne la gravité ponctuelle de certains événements climatiques.
+
+```{r}
+ggplot(annual_disasters, aes(x = year, y = deaths_total)) +
+  geom_col(fill = "grey30") +
+  labs(
+    title = "Nombre total de décès liés aux catastrophes par an (France)",
+    x = "Année",
+    y = "Nombre de décès"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Écart de température vs nombre de catastrophes
+
+Les points violets représentent chaque mois, avec son écart de température et le nombre de catastrophes correspondantes. La ligne noire correspond à la régression linéaire, illustrant la tendance globale. On observe une légère pente ascendante, indiquant que les mois plus chauds que la moyenne tendent à connaître un nombre plus élevé de catastrophes. Cependant, la dispersion des points qui reste toutefois importante indique que la température n’explique pas à elle seule la survenue des événements.
+
+```{r}
+ggplot(final_data, aes(x = temp_C_gap, y = disasters)) +
+  geom_point(alpha = 0.5, color = "purple") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  labs(
+    title = "Écart de température vs nombre de catastrophes mensuelles",
+    x = "Écart à la moyenne historique (°C)",
+    y = "Nombre de catastrophes"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Corrélation climat ↔ catastrophes
+
+Ce graphique affine l’analyse précédente en excluant les valeurs manquantes. Il confirme la corrélation entre anomalies de température et catastrophes, avec une pente significative du modèle linéaire.
+
+```{r}
+ggplot(final_data[!is.na(temp_C_gap) & !is.na(disasters)], aes(x = temp_C_gap, y = disasters)) +
+  geom_point(alpha = 0.5, color = "purple") +
+  geom_smooth(method = "lm", se = TRUE, color = "black") +
+  labs(
+    title = "Corrélation climat ↔ catastrophes",
+    x = "Écart à la moyenne historique (°C)",
+    y = "Nombre de catastrophes"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Nombre moyen de catastrophes selon l'écart de température
+
+Ce graphique regroupe les mois par classes d’écart de température. Il montre que les mois les plus chauds, c’est-à-dire ceux présentant un écart supérieur à 2 °C au-dessus de la moyenne, sont associés à un nombre moyen de catastrophes plus élevé. De manière générale, les mois plus chauds que la moyenne historique tendent à afficher une fréquence moyenne de catastrophes légèrement supérieure. Cette relation, bien que modérée, renforce l’hypothèse d’un lien entre les anomalies de température et la fréquence des événements extrêmes, tout en suggérant l’intervention d’autres facteurs climatiques et environnementaux.
+
+```{r}
+ggplot(gap_summary, aes(x = temp_gap_bin, y = disasters_avg)) +
+  geom_col(fill = "steelblue") +
+  labs(
+    title = "Nombre moyen de catastrophes selon l’écart de température",
+    x = "Écart de température (classes)",
+    y = "Nombre moyen de catastrophes par mois"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------
+
+## Nombre moyen de décès selon l'écart de température
+
+Ce graphique reprend la même logique mais en analysant les décès. On observe que les mois très chauds sont également liés à une mortalité plus importante, ce qui souligne les risques sanitaires liés au réchauffement. Cela peut aussi refléter des effets sanitaires liés aux canicules modérées.
+
+```{r}
+ggplot(gap_summary, aes(x = temp_gap_bin, y = deaths_avg)) +
+  geom_col(fill = "firebrick") +
+  labs(
+    title = "Nombre moyen de décès selon l’écart de température",
+    x = "Écart de température (classes)",
+    y = "Nombre moyen de décès par mois"
+  ) +
+  theme_minimal()
+```
+
+------------------------------------------------------------------------

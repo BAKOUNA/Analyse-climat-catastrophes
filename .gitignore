@@ -1,0 +1,26 @@
+# Fichiers RStudio à ignorer
+.Rproj.user/
+*.Rproj
+.Rhistory
+.RData
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Cache ou fichiers temporaires
+__pycache__/
+
+# Fichiers HTML hors du dossier docs/
+*.html
+
+# Fichiers de rendu PDF ou Word
+*.pdf
+*.docx
+
+# Dossiers de sauvegarde ou de test
+_old/
+_backup/
+
+/.quarto/
+**/*.quarto_ipynb

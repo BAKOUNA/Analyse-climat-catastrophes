@@ -1,0 +1,14 @@
+---
+title: "Conclusion"
+format: html
+---
+
+Cette étude met en évidence une relation globalement cohérente entre les anomalies de température et les impacts des catastrophes naturelles en France, tout en soulignant la nécessité d’une interprétation prudente. Les analyses climatiques montrent que, si les températures mensuelles restent relativement stables en niveau, la fréquence des anomalies positives s’est accrue au cours de la période étudiée. Les tendances temporelles de la température moyenne et des écarts à la moyenne historique indiquent un réchauffement progressif, en accord avec le contexte climatique global, et un basculement vers des conditions plus souvent anormalement chaudes. Cette évolution constitue un contexte favorable à l’intensification de certains aléas climatiques, tels que les vagues de chaleur et les épisodes de sécheresse.
+
+Du côté des catastrophes naturelles, les statistiques descriptives révèlent une faible fréquence moyenne des événements et des décès, mais une distribution fortement asymétrique. Quelques épisodes extrêmes concentrent l’essentiel de l’impact humain, la canicule de 2003 représentant un point de rupture majeur dans la série. Les analyses annuelles suggèrent que certaines années marquées par des anomalies thermiques positives correspondent à une hausse significative de la mortalité liée aux catastrophes.
+
+Les analyses bivariées confirment ce signal : les mois plus chauds que la moyenne tendent à être associés à un nombre plus élevé de catastrophes et, en moyenne, à davantage de décès. Le regroupement par classes d’écart de température renforce cette observation, les anomalies les plus élevées correspondant à des niveaux moyens supérieurs d’événements et de mortalité. La cohérence entre analyses descriptives, agrégations annuelles et visualisations graphiques plaide ainsi pour l’existence d’un lien entre réchauffement climatique et vulnérabilité accrue aux catastrophes.
+
+Toutefois, ces résultats relèvent d’une logique de corrélation et non de causalité démontrée. Les limites méthodologiques, données manquantes, absence de dommages économiques exploitables, agrégation nationale, non-prise en compte de facteurs socio-économiques et institutionnels, imposent une interprétation prudente.
+
+------------------------------------------------------------------------

@@ -1,0 +1,117 @@
+---
+title: "Statistiques descriptives"
+format: html
+---
+
+## Préparation des données
+
+```{r}
+library(data.table)
+library(lubridate)
+library(DT)
+library(knitr)
+
+# Chargement
+meteo <- fread("synop.csv.gz")
+emdat <- fread("catastrophes.csv")
+
+# Température en °C
+meteo[, temp_C := t / 10]
+
+# Date/heure
+meteo[, datetime := ymd_h(sprintf("%04d-%02d-%02d %02d", year, month, day, hour))]
+
+# Moyenne mensuelle
+meteo_monthly <- meteo[, .(temp_C_month_avg = mean(temp_C, na.rm = TRUE)), by = .(year, month)]
+
+# Moyenne historique
+monthly_long_term_mean <- meteo_monthly[, .(temp_C_long_term_avg = mean(temp_C_month_avg, na.rm = TRUE)), by = .(month)]
+meteo_monthly <- merge(meteo_monthly, monthly_long_term_mean, by = "month", all.x = TRUE)
+meteo_monthly[, temp_C_gap := temp_C_month_avg - temp_C_long_term_avg]
+
+# Catastrophes France
+emdat_fr <- emdat[country == "France"]
+emdat_fr[, start_date := make_date(start_year, start_month, start_day)]
+emdat_fr[, year := year(start_date)]
+emdat_fr[, month := month(start_date)]
+
+# Agrégation mensuelle
+emdat_monthly <- emdat_fr[, .(
+  disasters = .N,
+  deaths = sum(total_deaths, na.rm = TRUE),
+  damages = sum(aid_contribution_thousand_usd, na.rm = TRUE)
+), by = .(year, month)]
+
+# Fusion
+final_data <- merge(meteo_monthly, emdat_monthly, by = c("year", "month"), all.x = TRUE)
+final_data[, date_month := as.Date(paste(year, month, "01", sep = "-"))]
+final_data[, temp_C_gap := temp_C_month_avg - mean(temp_C_month_avg, na.rm = TRUE)]
+
+# Agrégation annuelle
+annual_summary <- final_data[, .(
+  temp_mean = mean(temp_C_month_avg, na.rm = TRUE),
+  temp_gap_mean = mean(temp_C_gap, na.rm = TRUE),
+  disasters_total = sum(disasters, na.rm = TRUE),
+  deaths_total = sum(deaths, na.rm = TRUE),
+  damages_total = sum(damages, na.rm = TRUE)
+), by = year]
+```
+
+------------------------------------------------------------------------
+
+## Statistiques descriptives globales
+
+Ce tableau présente les statistiques descriptives de cinq variables clés : température moyenne mensuelle *(temp_C_month_avg)*, écart à la moyenne historique *(temp_C_gap)*, nombre de catastrophes *(disasters)*, décès *(deaths)* et dommages *(damages)*. La température moyenne mensuelle est très stable, centrée autour de 29 °C, avec une faible dispersion. L’écart de température est globalement centré autour de zéro, mais présente des valeurs extrêmes correspondant à des mois significativement plus chauds ou plus froids que la moyenne historique.
+
+Le nombre de catastrophes *(disasters)* est généralement faible : la médiane est de 1, tandis que la moyenne légèrement plus élevée (1,24) reflète la présence de quelques mois avec plusieurs événements. Les nombreuses valeurs manquantes indiquent que de nombreux mois n’ont enregistré aucune catastrophe. Les décès *(deaths)* présentent une distribution fortement asymétrique : la médiane est basse, mais la moyenne est élevée en raison de rares événements extrêmement meurtriers, comme la canicule de 2003. Les dommages *(damages)* sont systématiquement nuls, ce qui suggère une absence de données exploitables ou une variable non renseignée dans la base EM-DAT.
+
+```{r}
+summary(final_data[, .(temp_C_month_avg, temp_C_gap, disasters, deaths, damages)])
+```
+
+------------------------------------------------------------------------
+
+## Données mensuelles agrégées 
+
+Ce tableau permet d’explorer les données mois par mois, avec des colonnes pour l’année, le mois, la température, l’écart, les catastrophes, les décès et les dommages. On observe des variations saisonnières dans les températures, avec des écarts positifs en été et négatifs en hiver. Les catastrophes sont concentrées sur certains mois, notamment janvier et octobre. Les valeurs manquantes pour les décès et les dommages sont fréquentes, ce qui limite certaines analyses.
+
+Ce tableau est utile pour repérer les mois à risque et les corrélations saisonnières. Il met en évidence la nécessité de traiter les données manquantes avec prudence.
+
+```{r}
+datatable(
+  final_data[, .(year, month, temp_C_month_avg, temp_C_gap, disasters, deaths, damages)],
+  options = list(pageLength = 12),
+  caption = "Données mensuelles agrégées"
+)
+```
+
+------------------------------------------------------------------------
+
+## Données annuelles : synthèse par année
+
+Ce tableau agrège les données par année, avec des moyennes de température et des totaux pour les catastrophes, décès et dommages. 2003 ressort comme une année exceptionnelle avec 19 512 décès, confirmant l’impact de la canicule. Les années comme 1999 et 2006 montrent aussi des pics de mortalité. Les températures annuelles varient peu, mais les écarts moyens (positifs ou négatifs) semblent corrélés à la gravité des événements.
+
+Ce tableau confirme le lien entre anomalies climatiques et impacts humains. Il permet d’identifier les années critiques et d’orienter les politiques de prévention.
+
+```{r}
+kable(
+  annual_summary,
+  digits = 2,
+  caption = "Synthèse annuelle : température, catastrophes, décès et dommages"
+)
+```
+
+------------------------------------------------------------------------
+
+## Données brutes (extrait)
+
+Un aperçu des 10 premières lignes de la base fusionnée.
+
+```{r}
+kable(
+  final_data[1:10, .(year, month, temp_C_month_avg, temp_C_gap, disasters, deaths)],
+  caption = "Extrait des données mensuelles"
+)
+```
+
+------------------------------------------------------------------------

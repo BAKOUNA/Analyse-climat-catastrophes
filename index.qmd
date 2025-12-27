@@ -1,0 +1,34 @@
+---
+title: "Analyse climat et catastrophes"
+format: html
+---
+
+## Introduction
+
+Ce projet vise à analyser les liens entre les anomalies climatiques et les impacts des catastrophes naturelles en France, à partir de données météorologiques issues des stations SYNOP et d’événements extrêmes répertoriés dans la base EM-DAT.
+
+**L’objectif principal** est de mettre en évidence d’éventuelles corrélations entre les écarts de température mensuels et la fréquence ou la gravité des catastrophes (en termes de nombre d’événements, de décès et de dommages)
+
+Nous déclinons cet objectif principal en quelques objectifs spécifiques :
+
+-   Quantifier les écarts de température mensuels par rapport à la moyenne historique ;
+
+-   Analyser la fréquence et l’intensité des catastrophes naturelles (nombre, décès, dommages) ;
+
+-   Explorer les corrélations entre les anomalies climatiques et les impacts humains.
+
+L’ensemble des traitements a été réalisé en langage **R**, en s’appuyant sur les packages **data.table** (manipulation de données), **ggplot2** (visualisation), **lubridate** (gestion des dates) et **openxlsx** (exportation éventuelle). Le développement a été conduit dans l’environnement **RStudio**, avec une mise en forme et une publication du rapport via **Quarto**. Le site final est hébergé sur **GitHub Pages**.
+
+------------------------------------------------------------------------
+
+## Plan du rapport
+
+-   [À propos](about.qmd) : sources utilisées
+
+-   [Statistiques descriptives](descriptives.qmd) : tableaux et synthèses des données
+
+-   [Analyse](analysis.qmd) : graphiques et interprétations
+
+-   [Conclusion](conclusion.qmd) : résumé des résultats
+
+------------------------------------------------------------------------

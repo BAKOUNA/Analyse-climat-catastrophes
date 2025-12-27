@@ -1,0 +1,29 @@
+---
+title: "À propos"
+format: html
+---
+
+## Données utilisées
+
+Deux sources principales ont été mobilisées :
+
+-   **Données météorologiques** : issues des stations SYNOP françaises, fournies sous forme de fichier `synop.csv.gz`. Ces données incluent les températures horaires, agrégées ensuite par mois.
+-   **Données de catastrophes naturelles** : extraites de la base **EM-DAT**, filtrées sur les événements survenus en France. Le fichier `catastrophes.csv` contient des informations sur les dates, types d’événements, nombre de décès et montants estimés des dommages.
+
+Les données couvrent plusieurs années et ont été agrégées par mois, puis par année, pour permettre une analyse temporelle cohérente.
+
+------------------------------------------------------------------------
+
+## **L’intelligence artificielle** 
+
+**Copilot** a été mobilisée pour accompagner la rédaction du code R, clarifier certaines fonctions complexes, structurer les pages du site Quarto et guider leur mise en ligne sur le GitHub pages. Tous les calculs, agrégations et visualisations ont été réalisés exclusivement avec **R**, assurant la transparence, la reproductibilité et l’intégrité scientifique des résultats.
+
+------------------------------------------------------------------------
+
+## **Projet réalisé par** 
+
+**BAKOUNA Jaldi Lebrun \| M2 I3E**
+
+Faute de volontaires pour participer à la réalisation du projet, j’ai été contraint de le mener seul, en assurant l’ensemble des étapes de traitement, d’analyse et de mise en forme.
+
+------------------------------------------------------------------------

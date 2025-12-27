@@ -1,0 +1,19 @@
+project:
+  type: website
+  output-dir: docs
+website:
+  title: "Analyse climat et catastrophes"
+  navbar:
+    left:
+      - text: "Accueil"
+        href: index.qmd
+      - text: "À propos"
+        href: about.qmd
+      - text: "Données"
+        href: descriptives.qmd
+      - text: "Analyse"
+        href: analysis.qmd
+      - text: "Conclusion"
+        href: conclusion.qmd
+        
+
